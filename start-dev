@@ -1,0 +1,19 @@
+#!/bin/bash
+SESSION="dev"
+tmux new-session -d -s "$SESSION"
+
+# Split bottom for terminal (5%)
+tmux split-window -v -p 5
+
+# Open nvim in top (pane 0)
+tmux select-pane -t 0
+tmux send-keys "nvim ." C-m
+
+# Terminal at bottom (pane 1)
+tmux select-pane -t 1
+tmux send-keys "clear" C-m
+
+# Focus on nvim
+tmux select-pane -t 0
+
+tmux attach-session -t "$SESSION"
